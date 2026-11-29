@@ -1,0 +1,20 @@
+[project]
+name = "portfolio-analytics"
+version = "0.1.0"
+description = "ATLAS / Portfolio Analytics - dashboard financiero"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "pandas",
+  "numpy",
+  "scipy",
+  "plotly",
+  "yfinance",
+  "requests",
+  "finvizfinance",
+  "tvDatafeed @ git+https://github.com/tvdatafeed/tvdatafeed.git",
+]
+
+[tool.vercel]
+entrypoint = "api.analytics:app"

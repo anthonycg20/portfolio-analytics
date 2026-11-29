@@ -1,5 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/api/analytics/(.*)", "destination": "/api/analytics" }
-  ]
-}
