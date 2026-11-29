@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS / PORTFOLIO ANALYTICS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ATLAS <span>/ PORTFOLIO ANALYTICS</span></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-modulo="macro">MODULO 01 <span>· MACRO</span></button>
+      <button class="tab" data-modulo="sectorial">MODULO 02 <span>· SECTORIAL</span></button>
+      <button class="tab" data-modulo="portafolio">MODULO 03 <span>· PORTAFOLIO</span></button>
+    </nav>
+    <div class="status"><span class="dot"></span> DATOS EN VIVO</div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="panel-label">CONTROLES</div>
+      <div class="field">
+        <label for="pais">PAIS / FUENTE</label>
+        <select id="pais">
+          <option value="pe">PERU · BCRP</option>
+          <option value="usa">ESTADOS UNIDOS</option>
+          <option value="metales">METALES</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="periodo">PERIODO</label>
+        <select id="periodo">
+          <option value="5d">1D</option>
+          <option value="1mo">1S</option>
+          <option value="3mo">1M</option>
+          <option value="1y">1Y</option>
+          <option value="5y">5Y</option>
+          <option value="max">MAX</option>
+        </select>
+      </div>
+      <div class="divider"></div>
+      <div class="panel-label">ACTIVOS</div>
+      <div class="field"><label>SIMBOLO</label><input id="simbolo" placeholder="NVDA"></div>
+      <div class="field"><label>EXCHANGE</label><input id="exchange" placeholder="NASDAQ"></div>
+      <div class="field"><label>SECTOR</label><input id="sector" placeholder="Tecnologia"></div>
+      <button id="agregar" class="btn-outline">AGREGAR</button>
+      <ul id="lista-activos" class="asset-list"></ul>
+      <button id="borrar" class="btn-outline muted">BORRAR LISTA</button>
+      <div class="divider"></div>
+      <button id="calcular" class="btn-primary">CALCULAR</button>
+      <div id="estado" class="estado"></div>
+    </aside>
+
+    <main class="content">
+      <section id="modulo-macro" class="modulo active">
+        <div class="module-head"><h1>ANALISIS MACROECONOMICO</h1><span class="module-id">M01</span></div>
+        <div id="kpi-macro" class="kpi-strip"></div>
+        <div id="charts-macro" class="chart-grid"></div>
+      </section>
+
+      <section id="modulo-sectorial" class="modulo">
+        <div class="module-head"><h1>ANALISIS SECTORIAL</h1><span class="module-id">M02</span></div>
+        <div id="kpi-sectorial" class="kpi-strip"></div>
+        <div id="chart-sectorial" class="chart-box"></div>
+        <table id="tabla-fundamentales" class="data-table"></table>
+      </section>
+
+      <section id="modulo-portafolio" class="modulo">
+        <div class="module-head"><h1>OPTIMIZACION DE PORTAFOLIO</h1><span class="module-id">M03</span></div>
+        <div id="kpi-portafolio" class="kpi-strip"></div>
+        <div id="charts-portafolio" class="chart-grid"></div>
+        <table id="tabla-kpis" class="data-table"></table>
+        <div id="tabla-bl" class="chart-box"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="vendor/plotly.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
