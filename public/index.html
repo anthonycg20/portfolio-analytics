@@ -9,72 +9,100 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-modulo="macro">
   <header class="topbar">
-    <div class="brand">ATLAS <span>/ PORTFOLIO ANALYTICS</span></div>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-modulo="macro">MODULO 01 <span>· MACRO</span></button>
-      <button class="tab" data-modulo="sectorial">MODULO 02 <span>· SECTORIAL</span></button>
-      <button class="tab" data-modulo="portafolio">MODULO 03 <span>· PORTAFOLIO</span></button>
+    <div class="brand">ATLAS<span>PORTFOLIO ANALYTICS</span></div>
+    <nav class="tabs" role="tablist" aria-label="Módulos">
+      <button class="tab active" role="tab" aria-selected="true" data-modulo="macro"><span class="tab-num">M01</span> <span class="tab-name">MACRO</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-modulo="sectorial"><span class="tab-num">M02</span> <span class="tab-name">SECTORIAL</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-modulo="portafolio"><span class="tab-num">M03</span> <span class="tab-name">PORTAFOLIO</span></button>
     </nav>
-    <div class="status"><span class="dot"></span> DATOS EN VIVO</div>
+    <div class="status"><i class="dot"></i><span id="ultima-actualizacion">DATOS EN VIVO</span></div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="panel-label">CONTROLES</div>
-      <div class="field">
-        <label for="pais">PAIS / FUENTE</label>
-        <select id="pais">
-          <option value="pe">PERU · BCRP</option>
-          <option value="usa">ESTADOS UNIDOS</option>
-          <option value="metales">METALES</option>
-        </select>
+  <div id="bar-macro" class="controls">
+    <div class="control">
+      <label for="pais">PAÍS / FUENTE</label>
+      <select id="pais">
+        <option value="pe">PERÚ · BCRP</option>
+        <option value="usa">ESTADOS UNIDOS</option>
+        <option value="metales">METALES</option>
+      </select>
+    </div>
+    <button id="actualizar-macro" class="btn">ACTUALIZAR</button>
+  </div>
+
+  <div id="bar-sectorial" class="controls" hidden>
+    <div class="control">
+      <label for="periodo">PERÍODO</label>
+      <select id="periodo">
+        <option value="5d">1 DÍA</option>
+        <option value="1mo">1 MES</option>
+        <option value="3mo">3 MESES</option>
+        <option value="1y" selected>1 AÑO</option>
+        <option value="5y">5 AÑOS</option>
+        <option value="max">MÁXIMO</option>
+      </select>
+    </div>
+    <button id="actualizar-sectorial" class="btn">ACTUALIZAR</button>
+  </div>
+
+  <div id="bar-portafolio" class="controls" hidden>
+    <div class="control">
+      <label>UNIVERSO</label>
+      <span id="resumen-universo" class="control-value">—</span>
+    </div>
+    <button id="calcular" class="btn primary">CALCULAR</button>
+  </div>
+
+  <div id="estado" class="state"></div>
+
+  <div class="shell">
+    <aside class="rail">
+      <div class="rail-title">UNIVERSO DE ACTIVOS</div>
+      <div class="asset-form">
+        <div><label for="simbolo">SÍMBOLO</label><input id="simbolo" placeholder="NVDA" autocomplete="off"></div>
+        <div><label for="exchange">EXCHANGE</label><input id="exchange" placeholder="NASDAQ" autocomplete="off"></div>
+        <div><label for="sector">SECTOR</label><input id="sector" placeholder="Tecnología" autocomplete="off"></div>
+        <button id="agregar" class="btn">AGREGAR</button>
       </div>
-      <div class="field">
-        <label for="periodo">PERIODO</label>
-        <select id="periodo">
-          <option value="5d">1D</option>
-          <option value="1mo">1S</option>
-          <option value="3mo">1M</option>
-          <option value="1y">1Y</option>
-          <option value="5y">5Y</option>
-          <option value="max">MAX</option>
-        </select>
-      </div>
-      <div class="divider"></div>
-      <div class="panel-label">ACTIVOS</div>
-      <div class="field"><label>SIMBOLO</label><input id="simbolo" placeholder="NVDA"></div>
-      <div class="field"><label>EXCHANGE</label><input id="exchange" placeholder="NASDAQ"></div>
-      <div class="field"><label>SECTOR</label><input id="sector" placeholder="Tecnologia"></div>
-      <button id="agregar" class="btn-outline">AGREGAR</button>
-      <ul id="lista-activos" class="asset-list"></ul>
-      <button id="borrar" class="btn-outline muted">BORRAR LISTA</button>
-      <div class="divider"></div>
-      <button id="calcular" class="btn-primary">CALCULAR</button>
-      <div id="estado" class="estado"></div>
+      <ul id="lista-activos" class="assets"></ul>
+      <button id="borrar" class="btn ghost">VACIAR LISTA</button>
     </aside>
 
     <main class="content">
       <section id="modulo-macro" class="modulo active">
-        <div class="module-head"><h1>ANALISIS MACROECONOMICO</h1><span class="module-id">M01</span></div>
-        <div id="kpi-macro" class="kpi-strip"></div>
-        <div id="charts-macro" class="chart-grid"></div>
+        <div class="module-head">
+          <h1>Análisis macroeconómico</h1>
+          <span class="module-id">M01</span>
+        </div>
+        <div id="kpi-macro" class="kpis"></div>
+        <div id="charts-macro" class="grid"></div>
       </section>
 
       <section id="modulo-sectorial" class="modulo">
-        <div class="module-head"><h1>ANALISIS SECTORIAL</h1><span class="module-id">M02</span></div>
-        <div id="kpi-sectorial" class="kpi-strip"></div>
-        <div id="chart-sectorial" class="chart-box"></div>
-        <table id="tabla-fundamentales" class="data-table"></table>
+        <div class="module-head">
+          <h1>Análisis sectorial</h1>
+          <span class="module-id">M02</span>
+        </div>
+        <div id="kpi-sectorial" class="kpis kpis-3"></div>
+        <div id="chart-sectorial" class="chart-box wide"></div>
+        <div class="table-wrap">
+          <table id="tabla-fundamentales" class="data-table"></table>
+        </div>
       </section>
 
       <section id="modulo-portafolio" class="modulo">
-        <div class="module-head"><h1>OPTIMIZACION DE PORTAFOLIO</h1><span class="module-id">M03</span></div>
-        <div id="kpi-portafolio" class="kpi-strip"></div>
-        <div id="charts-portafolio" class="chart-grid"></div>
-        <table id="tabla-kpis" class="data-table"></table>
-        <div id="tabla-bl" class="chart-box"></div>
+        <div class="module-head">
+          <h1>Optimización de portafolio</h1>
+          <span class="module-id">M03</span>
+        </div>
+        <div id="kpi-portafolio" class="kpis"></div>
+        <div id="charts-portafolio" class="grid"></div>
+        <div class="table-wrap">
+          <table id="tabla-kpis" class="data-table"></table>
+        </div>
+        <div id="tabla-bl" class="table-wrap"></div>
       </section>
     </main>
   </div>
