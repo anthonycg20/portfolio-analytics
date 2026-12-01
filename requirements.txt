@@ -9,4 +9,5 @@ requests
 finvizfinance
 pytest
 httpx
-tvDatafeed @ git+https://github.com/tvdatafeed/tvdatafeed.git
+websocket-client
+tvDatafeed @ git+https://github.com/rongardF/tvdatafeed.git
